@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一顆小豆子，長出雲端大冒險 — 水彩繪本手寫風海報</title>
+  <style>
+    @font-face {
+      font-family: 'JasonHandwriting1';
+      src: url('../assets/fonts/JasonHandwriting1.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f7f1e5;
+      --ink: #46372c;
+      --ink-soft: #6e5d50;
+      --font-hand: 'JasonHandwriting1', 'PingFang TC', 'Microsoft JhengHei', cursive, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #e2d8c8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-hand);
+    }
+
+    .poster {
+      position: relative;
+      width: 794px;
+      height: 1123px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 22%, rgba(168, 212, 228, 0.26) 0%, transparent 56%),
+        radial-gradient(ellipse at 82% 18%, rgba(246, 201, 89, 0.24) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 70%, rgba(126, 168, 116, 0.2) 0%, transparent 52%),
+        var(--paper);
+      color: var(--ink);
+      padding: 32px 36px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 70px rgba(70, 55, 44, 0.18);
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+
+    .poster-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header {
+      position: relative;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .category-hand {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 24px;
+      color: #426939;
+      font-size: 16.5px;
+      letter-spacing: 0.08em;
+    }
+
+    .category-hand svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .main-title {
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .title-wash {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .title-wash svg {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      bottom: -2px;
+      width: calc(100% + 16px);
+      height: 22px;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .subtitle {
+      font-size: 18.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-svg-wrap {
+      width: 100%;
+      max-width: 722px;
+      height: 585px;
+    }
+
+    .hero-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .svg-label {
+      font-family: var(--font-hand);
+      font-size: 20px;
+      fill: var(--ink);
+    }
+
+    .svg-sub {
+      font-family: var(--font-hand);
+      font-size: 15.5px;
+      fill: var(--ink-soft);
+    }
+
+    .quote-hand {
+      position: relative;
+      padding: 11px 28px;
+      font-size: 20.5px;
+      color: var(--ink);
+      text-align: center;
+      max-width: 710px;
+    }
+
+    .quote-hand svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .bottom-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .tip-hand {
+      position: relative;
+      padding: 12px 14px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tip-hand svg.card-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .tip-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .tip-num-wrap {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .tip-num-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .tip-text {
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-line {
+      width: 100%;
+      height: 8px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="paper-grain"></div>
+
+    <div class="poster-content">
+      <header class="header">
+        <div class="category-hand">
+          <svg viewBox="0 0 280 38" preserveAspectRatio="none" fill="none">
+            <path d="M14 10 Q140 3 266 9 Q276 19 264 30 Q140 35 15 29 Q4 19 14 10 Z" fill="rgba(126, 168, 116, 0.18)" stroke="#85AE7A" stroke-width="1.8" stroke-dasharray="6 4" />
+          </svg>
+          🌱 童話故事會 ・ 勇氣與機智
+        </div>
+
+        <h1 class="main-title">
+          一顆小豆子，<span class="title-wash">長出雲端大冒險
+            <svg viewBox="0 0 260 22" preserveAspectRatio="none" fill="none">
+              <path d="M4 14 Q70 7 140 12 T254 9" stroke="rgba(126, 168, 116, 0.45)" stroke-width="13" stroke-linecap="round" />
+            </svg>
+          </span>
+        </h1>
+
+        <p class="subtitle">《傑克與魔豆》・ 童話故事會教學概念海報</p>
+      </header>
+
+      <section class="hero-section">
+        <div class="hero-svg-wrap">
+          <svg viewBox="0 0 720 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="pencil" x="-6%" y="-6%" width="112%" height="112%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+              <filter id="wash" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="18" />
+              </filter>
+
+              <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCE8CF" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#F7F1E5" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="nearHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C2DBB3" stop-opacity="0.92" />
+                <stop offset="72%" stop-color="#D8E7CB" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#F7F1E5" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#E7F2F7" />
+              </linearGradient>
+              <linearGradient id="castleGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F8EFE0" />
+                <stop offset="100%" stop-color="#E6D5BD" />
+              </linearGradient>
+              <linearGradient id="vineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9BC98C" />
+                <stop offset="100%" stop-color="#699A5B" />
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFE694" />
+                <stop offset="100%" stop-color="#E6A93B" />
+              </linearGradient>
+              <linearGradient id="giantGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F6B8AA" />
+                <stop offset="100%" stop-color="#E38A78" />
+              </linearGradient>
+            </defs>
+
+            <!-- 水彩背景暈染 -->
+            <ellipse cx="260" cy="110" rx="165" ry="74" fill="#B9DCE8" opacity="0.34" filter="url(#wash)" />
+            <ellipse cx="520" cy="120" rx="145" ry="76" fill="#FCE29C" opacity="0.38" filter="url(#wash)" />
+            <ellipse cx="360" cy="340" rx="150" ry="110" fill="#CBE2BE" opacity="0.32" filter="url(#wash)" />
+
+            <!-- 遠山與近景草坡 -->
+            <path d="M0 405 Q180 352 380 392 Q560 420 720 368 L720 490 L0 490 Z" fill="url(#farHill)" />
+            <path d="M0 434 Q190 398 370 426 Q550 450 720 408 L720 538 L0 538 Z" fill="url(#nearHill)" />
+            <path filter="url(#pencil)" d="M6 438 Q195 404 375 430 Q555 452 714 412" stroke="#80AA74" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+
+            <!-- 左右小樹叢與小花點綴 -->
+            <g filter="url(#pencil)" transform="translate(10, 316)">
+              <path d="M28 106 Q30 80 26 66 Q34 64 36 68 Q38 86 38 106 Z" fill="#A67C58" stroke="#855E40" stroke-width="1.8" />
+              <path d="M12 72 C0 68, 0 46, 14 42 C16 24, 42 20, 52 36 C68 36, 74 58, 60 70 Z" fill="#9BC68B" stroke="#68915B" stroke-width="2" />
+            </g>
+            <g filter="url(#pencil)" transform="translate(642, 304)">
+              <path d="M28 106 Q30 80 26 66 Q34 64 36 68 Q38 86 38 106 Z" fill="#A67C58" stroke="#855E40" stroke-width="1.8" />
+              <path d="M12 72 C0 68, 0 46, 14 42 C16 24, 42 20, 52 36 C68 36, 74 58, 60 70 Z" fill="#9BC68B" stroke="#68915B" stroke-width="2" />
+            </g>
+
+            <!-- ============ 1. 雲端城堡（左上蓬鬆雲朵） ============ -->
+            <g filter="url(#pencil)">
+              <!-- 蓬鬆大雲朵 -->
+              <path
+                d="M142 182 C116 184, 104 166, 114 148 C118 132, 138 126, 156 134 C168 110, 204 106, 224 124 C246 110, 282 116, 294 136 C318 134, 336 152, 330 170 C326 184, 306 188, 282 186 C238 186, 176 186, 142 182 Z"
+                fill="url(#cloudGrad)"
+                stroke="#9AB8CA"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <!-- 有機手繪城堡 -->
+              <path d="M174 138 Q172 104 176 76 Q184 74 192 76 Q194 104 194 138 Z" fill="url(#castleGrad)" stroke="#9C8468" stroke-width="2" />
+              <path d="M170 78 Q184 52 198 78 Z" fill="#EA806E" stroke="#B25142" stroke-width="2" stroke-linejoin="round" />
+              <path d="M194 140 Q192 110 194 88 Q232 84 270 88 Q272 114 270 140 Z" fill="url(#castleGrad)" stroke="#9C8468" stroke-width="2" />
+              <path d="M270 138 Q268 104 272 76 Q280 74 288 76 Q290 104 290 138 Z" fill="url(#castleGrad)" stroke="#9C8468" stroke-width="2" />
+              <path d="M266 78 Q280 52 294 78 Z" fill="#EA806E" stroke="#B25142" stroke-width="2" stroke-linejoin="round" />
+              <!-- 中央主塔與小旗幟 -->
+              <path d="M214 88 Q216 58 232 34 Q248 58 250 88 Z" fill="#F6CA5C" stroke="#C6933B" stroke-width="2" stroke-linejoin="round" />
+              <path d="M232 34 Q232 22 232 14 Q248 18 252 22 Q242 26 232 28" fill="#EA806E" stroke="#B25142" stroke-width="1.8" stroke-linecap="round" />
+              <!-- 城堡拱門 -->
+              <path d="M220 140 Q218 118 224 108 Q232 102 240 108 Q244 118 242 140 Z" fill="#9A6E4E" stroke="#7A5236" stroke-width="2" />
+            </g>
+            <text x="112" y="64" class="svg-label" text-anchor="middle" style="fill:#528EA6;">雲端城堡</text>
+            <path filter="url(#pencil)" d="M124 72 Q146 78 164 88" stroke="#72B0C7" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" />
+
+            <!-- ============ 2. 巨人與經典三寶物（右上雲朵） ============ -->
+            <g filter="url(#pencil)">
+              <!-- 可愛大巨人（呆萌圓臉） -->
+              <g transform="translate(454, 18)">
+                <path d="M24 112 C20 76, 86 76, 82 112 Z" fill="url(#giantGrad)" stroke="#B85D4C" stroke-width="2.2" />
+                <path d="M30 44 C28 18, 78 18, 76 44 C76 68, 30 68, 30 44 Z" fill="#FAD2C6" stroke="#B85D4C" stroke-width="2.2" />
+                <path d="M40 36 Q46 39 50 37 M66 36 Q60 39 56 37" stroke="#46372C" stroke-width="2" stroke-linecap="round" />
+                <circle cx="45" cy="43" r="2.2" fill="#46372C" />
+                <circle cx="61" cy="43" r="2.2" fill="#46372C" />
+                <path d="M46 54 Q53 50 60 54" stroke="#B85D4C" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <!-- 寶物大雲朵 -->
+              <path
+                d="M396 184 C374 186, 364 170, 372 152 C376 136, 396 130, 414 138 C426 116, 464 112, 484 130 C506 114, 542 120, 554 140 C576 138, 592 154, 586 172 C582 184, 560 188, 536 186 C492 186, 430 186, 396 184 Z"
+                fill="url(#cloudGrad)"
+                stroke="#9AB8CA"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+
+              <!-- 寶物 1：金蛋母雞 -->
+              <g transform="translate(402, 128)">
+                <path d="M12 32 C2 32, 0 18, 10 14 C10 6, 20 2, 26 10 C34 10, 38 18, 34 28 C30 34, 18 34, 12 32 Z" fill="#FFF7EB" stroke="#9C7556" stroke-width="2" />
+                <path d="M8 16 L2 14 L8 12" fill="#EA806E" stroke="#B25142" stroke-width="1.5" />
+                <path d="M36 28 C34 18, 46 18, 44 28 C44 34, 36 34, 36 28 Z" fill="url(#goldGrad)" stroke="#C6933B" stroke-width="1.8" />
+              </g>
+
+              <!-- 寶物 2：會唱歌的金豎琴 -->
+              <g transform="translate(468, 122)">
+                <path d="M6 38 Q18 36 32 38 M8 37 Q8 20 8 8 C8 0, 20 0, 26 8 C30 14, 28 24, 28 37" fill="rgba(255,230,148,0.35)" stroke="#C6933B" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M13 10 L13 36 M18 9 L18 36 M23 12 L23 36" stroke="#C6933B" stroke-width="1.5" />
+                <path d="M34 14 L34 4 L42 6 L42 15" stroke="#72B0C7" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="32" cy="15" r="2.2" fill="#72B0C7" />
+              </g>
+
+              <!-- 寶物 3：金幣袋 -->
+              <g transform="translate(524, 128)">
+                <path d="M10 14 L24 14 L20 6 L14 6 Z" fill="#F6CA5C" stroke="#C6933B" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M10 14 C2 20, 2 34, 17 34 C32 34, 32 20, 24 14 Z" fill="url(#goldGrad)" stroke="#C6933B" stroke-width="2" />
+                <text x="17" y="29" fill="#7A5218" font-size="13" font-weight="700" text-anchor="middle">$</text>
+              </g>
+            </g>
+            <text x="614" y="66" class="svg-label" text-anchor="middle" style="fill:#B85242;">巨人與三寶</text>
+            <text x="614" y="88" class="svg-sub" text-anchor="middle">金雞・豎琴・金幣</text>
+
+            <!-- ============ 3. 巨大有機魔豆藤蔓（螺旋向上衝破雲端） ============ -->
+            <!-- 中層白雲 -->
+            <g filter="url(#pencil)" opacity="0.92">
+              <path d="M126 308 C108 310, 100 296, 108 284 C112 272, 128 268, 140 274 C150 260, 174 258, 188 270 C204 262, 224 270, 224 284 C236 286, 240 298, 232 306 C224 312, 160 310, 126 308 Z" fill="rgba(255,255,255,0.78)" stroke="#B0C4D1" stroke-width="1.8" />
+              <path d="M474 294 C456 296, 448 282, 456 270 C460 258, 476 254, 488 260 C498 246, 522 244, 536 256 C552 248, 572 256, 572 270 C584 272, 588 284, 580 292 C572 298, 508 296, 474 294 Z" fill="rgba(255,255,255,0.78)" stroke="#B0C4D1" stroke-width="1.8" />
+            </g>
+
+            <g filter="url(#pencil)">
+              <!-- 粗壯手繪雙股魔豆藤 -->
+              <path d="M342 444 C290 390, 404 342, 330 284 C274 240, 386 206, 314 176" stroke="url(#vineGrad)" stroke-width="11" stroke-linecap="round" />
+              <path d="M358 444 C410 388, 296 340, 368 282 C424 236, 312 204, 356 176" stroke="#7EA874" stroke-width="7.5" stroke-linecap="round" opacity="0.88" />
+              <!-- 飽滿愛心葉片 -->
+              <path d="M318 386 C276 378, 274 346, 310 354 C324 358, 328 372, 318 386 Z" fill="#B6DBA8" stroke="#68915B" stroke-width="2" stroke-linejoin="round" />
+              <path d="M376 356 C418 348, 422 316, 386 324 C372 328, 368 342, 376 356 Z" fill="#B6DBA8" stroke="#68915B" stroke-width="2" stroke-linejoin="round" />
+              <path d="M308 292 C268 282, 266 250, 304 260 C318 264, 320 278, 308 292 Z" fill="#B6DBA8" stroke="#68915B" stroke-width="2" stroke-linejoin="round" />
+              <path d="M380 246 C420 236, 424 204, 386 214 C372 218, 370 232, 380 246 Z" fill="#B6DBA8" stroke="#68915B" stroke-width="2" stroke-linejoin="round" />
+              <!-- 捲鬚 -->
+              <path d="M326 332 Q306 328 304 316 Q312 310 318 318" stroke="#68915B" stroke-width="2" stroke-linecap="round" />
+              <path d="M366 272 Q386 268 388 256 Q380 250 374 258" stroke="#68915B" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- 向上攀爬的小腳印 -->
+            <g fill="#E5B24C" opacity="0.88">
+              <ellipse cx="288" cy="336" rx="5" ry="7.5" transform="rotate(-18 288 336)" />
+              <ellipse cx="302" cy="316" rx="5" ry="7.5" transform="rotate(14 302 316)" />
+              <ellipse cx="414" cy="288" rx="5" ry="7.5" transform="rotate(-12 414 288)" />
+              <ellipse cx="428" cy="268" rx="5" ry="7.5" transform="rotate(18 428 268)" />
+            </g>
+            <text x="246" y="238" class="svg-label" text-anchor="middle" style="fill:#426939;">魔豆藤</text>
+            <text x="246" y="260" class="svg-sub" text-anchor="middle">勇敢往上爬</text>
+
+            <!-- ============ 4. 底部起點：小乳牛、魔法豆、小斧頭 ============ -->
+            <!-- 可愛手繪小乳牛 -->
+            <g filter="url(#pencil)" transform="translate(96, 384)">
+              <path d="M22 20 C18 14, 62 14, 60 22 C64 34, 60 44, 52 44 L24 44 C18 44, 16 32, 22 20 Z" fill="#FFFDF8" stroke="#6E5D50" stroke-width="2.2" />
+              <path d="M34 24 C38 20, 44 26, 40 32 C34 34, 32 28, 34 24 Z" fill="#6E5D50" opacity="0.75" />
+              <path d="M48 30 C52 28, 56 34, 52 38 C48 38, 46 34, 48 30 Z" fill="#6E5D50" opacity="0.75" />
+              <path d="M4 18 C2 8, 24 8, 22 20 C22 30, 4 30, 4 18 Z" fill="#FFFDF8" stroke="#6E5D50" stroke-width="2.2" />
+              <path d="M6 10 Q2 2 8 6 M18 10 Q22 2 16 6" stroke="#E2A43B" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="12" cy="24" rx="6" ry="4" fill="#F9B5A8" stroke="#C87B6E" stroke-width="1.4" />
+              <circle cx="9" cy="16" r="1.6" fill="#46372C" />
+              <path d="M26 44 L26 54 M34 44 L34 54 M48 44 L48 54 M55 44 L55 54" stroke="#6E5D50" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <!-- 交換箭頭 -->
+            <g filter="url(#pencil)">
+              <path d="M180 418 Q220 398 258 418" stroke="#72B0C7" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round" />
+              <path d="M250 411 L260 419 L248 422" stroke="#72B0C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <text x="218" y="396" class="svg-sub" text-anchor="middle" style="fill:#528EA6;">交換</text>
+
+            <!-- 發光魔法豆 -->
+            <g filter="url(#pencil)">
+              <ellipse cx="304" cy="434" rx="12" ry="8" transform="rotate(-24 304 434)" fill="url(#goldGrad)" stroke="#C6933B" stroke-width="2" />
+              <ellipse cx="330" cy="440" rx="11" ry="7.5" transform="rotate(16 330 440)" fill="#A8D49A" stroke="#68915B" stroke-width="2" />
+              <ellipse cx="378" cy="438" rx="11" ry="7.5" transform="rotate(-12 378 438)" fill="#9AD0E3" stroke="#528EA6" stroke-width="2" />
+            </g>
+
+            <!-- 右下：手繪小斧頭 -->
+            <g filter="url(#pencil)" transform="translate(524, 386)">
+              <path d="M14 52 Q26 30 38 10" stroke="#A67C58" stroke-width="5" stroke-linecap="round" />
+              <path d="M28 16 Q46 4 54 10 Q56 24 44 30 Q34 26 26 20 Z" fill="url(#giantGrad)" stroke="#B85D4C" stroke-width="2.2" stroke-linejoin="round" />
+            </g>
+
+            <text x="128" y="476" class="svg-sub" text-anchor="middle">小乳牛</text>
+            <text x="342" y="478" class="svg-label" text-anchor="middle" style="fill:#A67422;">魔法豆</text>
+            <text x="550" y="478" class="svg-label" text-anchor="middle" style="fill:#B85242;">小斧頭</text>
+          </svg>
+        </div>
+
+        <div class="quote-hand">
+          <svg viewBox="0 0 660 50" preserveAspectRatio="none" fill="none">
+            <path d="M22 8 Q330 2 638 8 Q654 25 639 42 Q330 48 20 42 Q5 25 22 8 Z" fill="rgba(255, 252, 242, 0.76)" stroke="#85AE7A" stroke-width="2" stroke-dasharray="8 5" stroke-linecap="round" />
+          </svg>
+          「小小的相信加上勇敢跨步，就能看見雲端之上的奇蹟世界。」
+        </div>
+      </section>
+
+      <footer class="bottom-section">
+        <div class="tips-grid">
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M12 7 Q116 2 221 8 Q229 54 220 100 Q116 106 11 99 Q3 54 12 7 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#E5B24C" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#EFB94C" /></svg>
+                1
+              </span>
+              <span>換豆子</span>
+            </div>
+            <p class="tip-text">問問孩子：「你願意用什麼寶貝交換魔法豆呢？」</p>
+          </article>
+
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M10 8 Q116 3 222 7 Q228 54 221 101 Q116 105 12 100 Q4 54 10 8 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#85AE7A" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#7EA874" /></svg>
+                2
+              </span>
+              <span>爬雲端</span>
+            </div>
+            <p class="tip-text">帶孩子伸手一起往上爬，數數看穿過了幾層白雲！</p>
+          </article>
+
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M11 7 Q116 4 220 9 Q229 54 220 99 Q116 106 10 100 Q4 54 11 7 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#E37A68" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#E37A68" /></svg>
+                3
+              </span>
+              <span>找三寶</span>
+            </div>
+            <p class="tip-text">故事結束後，請孩子指認金雞、豎琴與金幣袋。</p>
+          </article>
+        </div>
+
+        <div class="footer-wrap">
+          <svg class="footer-line" viewBox="0 0 720 8" preserveAspectRatio="none" fill="none">
+            <path d="M2 4 Q180 1 360 4 T718 4" stroke="rgba(124, 107, 93, 0.28)" stroke-width="1.8" stroke-dasharray="7 5" stroke-linecap="round" />
+          </svg>
+          <div class="footer">
+            <span>童話故事會系列 ・ No.01</span>
+            <span>《傑克與魔豆》概念教學海報</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

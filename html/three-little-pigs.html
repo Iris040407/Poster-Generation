@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>慢慢疊的磚頭，最不怕大風吹 — 水彩繪本手寫風海報</title>
+  <style>
+    @font-face {
+      font-family: 'JasonHandwriting1';
+      src: url('../assets/fonts/JasonHandwriting1.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f7f1e5;
+      --ink: #46372c;
+      --ink-soft: #6e5d50;
+      --font-hand: 'JasonHandwriting1', 'PingFang TC', 'Microsoft JhengHei', cursive, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #e2d8c8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-hand);
+    }
+
+    .poster {
+      position: relative;
+      width: 794px;
+      height: 1123px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(168, 212, 228, 0.24) 0%, transparent 54%),
+        radial-gradient(ellipse at 82% 20%, rgba(246, 201, 89, 0.24) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 66%, rgba(126, 168, 116, 0.18) 0%, transparent 52%),
+        var(--paper);
+      color: var(--ink);
+      padding: 32px 36px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 70px rgba(70, 55, 44, 0.18);
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+
+    .poster-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header {
+      position: relative;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .category-hand {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 24px;
+      color: #426939;
+      font-size: 16.5px;
+      letter-spacing: 0.08em;
+    }
+
+    .category-hand svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .main-title {
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .title-wash {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .title-wash svg {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      bottom: -2px;
+      width: calc(100% + 16px);
+      height: 22px;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .subtitle {
+      font-size: 18.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-svg-wrap {
+      width: 100%;
+      max-width: 722px;
+      height: 585px;
+    }
+
+    .hero-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .svg-label {
+      font-family: var(--font-hand);
+      font-size: 21px;
+      fill: var(--ink);
+    }
+
+    .svg-sub {
+      font-family: var(--font-hand);
+      font-size: 16.5px;
+      fill: var(--ink-soft);
+    }
+
+    .quote-hand {
+      position: relative;
+      padding: 11px 34px;
+      font-size: 22px;
+      color: var(--ink);
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .quote-hand svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .bottom-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .tip-hand {
+      position: relative;
+      padding: 12px 14px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tip-hand svg.card-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .tip-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .tip-num-wrap {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .tip-num-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .tip-text {
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-line {
+      width: 100%;
+      height: 8px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="paper-grain"></div>
+
+    <div class="poster-content">
+      <header class="header">
+        <div class="category-hand">
+          <svg viewBox="0 0 280 38" preserveAspectRatio="none" fill="none">
+            <path d="M14 10 Q140 3 266 9 Q276 19 264 30 Q140 35 15 29 Q4 19 14 10 Z" fill="rgba(126, 168, 116, 0.18)" stroke="#85AE7A" stroke-width="1.8" stroke-dasharray="6 4" />
+          </svg>
+          🌿 童話故事會 ・ 耐心與踏實
+        </div>
+
+        <h1 class="main-title">
+          慢慢疊的磚頭，<span class="title-wash">最不怕大風吹
+            <svg viewBox="0 0 260 22" preserveAspectRatio="none" fill="none">
+              <path d="M4 14 Q70 7 140 12 T254 9" stroke="rgba(239, 185, 76, 0.55)" stroke-width="13" stroke-linecap="round" />
+            </svg>
+          </span>
+        </h1>
+
+        <p class="subtitle">《三隻小豬》・ 童話故事會教學概念海報</p>
+      </header>
+
+      <section class="hero-section">
+        <div class="hero-svg-wrap">
+          <svg viewBox="0 0 720 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="pencil" x="-6%" y="-6%" width="112%" height="112%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+              <filter id="wash" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="18" />
+              </filter>
+
+              <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCE8CF" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#F7F1E5" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="nearHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C2DBB3" stop-opacity="0.92" />
+                <stop offset="72%" stop-color="#D8E7CB" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#F7F1E5" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="strawBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FCEBA8" />
+                <stop offset="100%" stop-color="#F6CE6E" />
+              </linearGradient>
+              <linearGradient id="strawRoof" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F8CB59" />
+                <stop offset="100%" stop-color="#DF9E36" />
+              </linearGradient>
+              <linearGradient id="woodBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#EED7C0" />
+                <stop offset="100%" stop-color="#D4AF8E" />
+              </linearGradient>
+              <linearGradient id="woodRoof" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C2966F" />
+                <stop offset="100%" stop-color="#966A47" />
+              </linearGradient>
+              <linearGradient id="brickBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FAC4B8" />
+                <stop offset="100%" stop-color="#EB9482" />
+              </linearGradient>
+              <linearGradient id="brickRoof" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EA806E" />
+                <stop offset="100%" stop-color="#CA5D4B" />
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="46%" cy="46%" r="54%">
+                <stop offset="0%" stop-color="#FFE796" />
+                <stop offset="75%" stop-color="#F5C34E" />
+                <stop offset="100%" stop-color="#F5C34E" stop-opacity="0.25" />
+              </radialGradient>
+              <linearGradient id="wolfGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C9D6E3" />
+                <stop offset="100%" stop-color="#97ADC2" />
+              </linearGradient>
+              <linearGradient id="pigGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFE0D8" />
+                <stop offset="100%" stop-color="#F8B0A2" />
+              </linearGradient>
+              <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#A8CB98" />
+                <stop offset="100%" stop-color="#7EA870" />
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="605" cy="70" rx="85" ry="64" fill="#FCE29C" opacity="0.48" filter="url(#wash)" />
+            <ellipse cx="220" cy="100" rx="160" ry="62" fill="#B9DCE8" opacity="0.34" filter="url(#wash)" />
+            <ellipse cx="535" cy="310" rx="135" ry="100" fill="#F9C6B8" opacity="0.26" filter="url(#wash)" />
+
+            <path d="M0 375 Q170 300 370 355 Q540 398 720 325 L720 480 L0 480 Z" fill="url(#farHill)" />
+
+            <g filter="url(#pencil)" transform="translate(8, 222)">
+              <path d="M36 168 Q38 130 34 104 Q32 98 40 100 Q44 130 46 168 Z" fill="#A67C58" stroke="#855E40" stroke-width="1.8" />
+              <path d="M18 110 C2 104, 0 78, 16 70 C10 50, 34 34, 52 46 C72 38, 90 58, 80 78 C92 92, 78 114, 58 110 Z" fill="url(#treeGrad)" stroke="#68915B" stroke-width="2" stroke-linejoin="round" />
+            </g>
+
+            <g filter="url(#pencil)" transform="translate(632, 276)">
+              <path d="M32 102 Q34 80 30 66 Q36 64 38 68 Q40 84 40 102 Z" fill="#A67C58" stroke="#855E40" stroke-width="1.8" />
+              <path d="M14 72 C2 68, 2 46, 16 42 C18 24, 44 20, 54 36 C70 36, 76 58, 62 70 Z" fill="url(#treeGrad)" stroke="#68915B" stroke-width="2" />
+            </g>
+
+            <g filter="url(#pencil)">
+              <path d="M582 64 C580 42, 600 28, 618 32 C638 36, 646 56, 640 74 C634 92, 612 98, 596 90 C584 84, 582 74, 582 64 Z" fill="url(#sunGlow)" />
+              <path d="M610 20 Q612 10 610 4 M646 34 Q654 26 660 22 M652 64 Q664 62 672 64 M574 36 Q566 28 560 24 M568 64 Q556 66 548 64 M640 94 Q648 102 652 108" stroke="#E2A43B" stroke-width="2.6" stroke-linecap="round" opacity="0.82" />
+              <path d="M368 82 C352 84, 342 72, 348 60 C352 48, 366 44, 378 50 C386 34, 410 32, 422 44 C436 38, 454 46, 456 60 C468 62, 474 74, 466 82 C458 88, 434 86, 412 86 C392 86, 376 84, 368 82 Z" fill="rgba(255,255,255,0.72)" stroke="#B0C4D1" stroke-width="1.8" />
+              <path d="M286 44 C278 44, 272 38, 276 31 C280 24, 290 24, 296 28 C302 20, 316 22, 320 30 C328 30, 332 38, 326 43 C320 46, 298 45, 286 44 Z" fill="rgba(255,255,255,0.58)" stroke="#B0C4D1" stroke-width="1.5" />
+            </g>
+
+            <path d="M0 412 Q180 362 370 398 Q540 430 720 374 L720 535 L0 535 Z" fill="url(#nearHill)" />
+            <path filter="url(#pencil)" d="M6 416 Q185 370 375 404 Q545 432 714 382" stroke="#80AA74" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+
+            <g filter="url(#pencil)" opacity="0.9">
+              <path d="M32 410 Q28 394 20 398 M34 410 Q38 392 46 398" stroke="#68915B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M214 388 Q210 376 204 380 M216 388 Q220 374 226 380" stroke="#68915B" stroke-width="2" stroke-linecap="round" />
+              <circle cx="660" cy="382" r="4.5" fill="#F29482" />
+              <circle cx="669" cy="379" r="4.5" fill="#F29482" />
+              <circle cx="664" cy="374" r="4.5" fill="#F29482" />
+              <circle cx="664" cy="380" r="3.2" fill="#F6C856" />
+              <path d="M684 388 Q686 376 690 376 Q692 388 692 388 Z" fill="#FFF7EB" stroke="#9C7556" stroke-width="1.5" />
+              <path d="M676 378 C676 366, 700 366, 700 378 Q688 380 676 378 Z" fill="#EA8270" stroke="#B25142" stroke-width="1.5" />
+            </g>
+
+            <g filter="url(#pencil)" transform="translate(56, 36)">
+              <path d="M26 78 C-4 84, -8 50, 18 52 C24 52, 28 60, 24 68" fill="url(#wolfGrad)" stroke="#6C7E91" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M22 68 C18 46, 68 44, 72 68 C74 86, 56 96, 46 94 C32 94, 24 84, 22 68 Z" fill="url(#wolfGrad)" stroke="#6C7E91" stroke-width="2.2" />
+              <path d="M30 32 Q22 10 26 4 Q38 14 44 24" fill="#B2C3D4" stroke="#6C7E91" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M52 24 Q60 6 66 2 Q72 16 68 30" fill="#B2C3D4" stroke="#6C7E91" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M22 42 C20 20, 52 16, 74 26 C92 34, 102 44, 96 54 C90 64, 72 62, 58 60 C40 64, 24 58, 22 42 Z" fill="url(#wolfGrad)" stroke="#6C7E91" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M60 44 C64 38, 72 42, 66 50 C60 52, 58 48, 60 44 Z" fill="#F2A496" opacity="0.65" />
+              <path d="M92 42 C96 40, 100 44, 96 48 C92 50, 90 46, 92 42 Z" fill="#5D6B7A" />
+              <circle cx="52" cy="36" r="2.6" fill="#46372C" />
+              <path d="M44 28 Q52 30 58 33" stroke="#5D6B7A" stroke-width="2" stroke-linecap="round" />
+            </g>
+            <text x="106" y="156" class="svg-label" text-anchor="middle" style="fill:#567087;">大野狼</text>
+
+            <g filter="url(#pencil)">
+              <path d="M170 86 C234 72, 286 112, 340 90 C360 82, 360 64, 344 64 C334 64, 332 76, 344 78" stroke="#72B0C7" stroke-width="3.6" stroke-linecap="round" opacity="0.86" />
+              <path d="M168 110 C246 118, 304 148, 382 128" stroke="#8AC2D6" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" opacity="0.82" />
+              <path d="M294 128 Q304 120 310 128 Q302 136 294 128 Z" fill="#9BC68B" stroke="#68915B" stroke-width="1.4" />
+              <path d="M372 96 Q380 88 386 96 Q378 102 372 96 Z" fill="#F5C34E" stroke="#C6933B" stroke-width="1.3" />
+            </g>
+            <text x="262" y="68" class="svg-sub" text-anchor="middle" style="fill:#5D98AE;">呼——！</text>
+
+            <g filter="url(#pencil)" transform="translate(64, 212) rotate(-5 62 90)">
+              <path d="M24 78 Q20 116 24 156 Q62 162 102 156 Q106 116 100 78 Z" fill="url(#strawBody)" stroke="#C6933B" stroke-width="2.3" stroke-linejoin="round" />
+              <path d="M4 82 Q32 46 62 14 Q92 46 120 82 Q62 90 4 82 Z" fill="url(#strawRoof)" stroke="#C6933B" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M24 64 Q16 56 12 60 M96 58 Q106 50 112 56 M54 22 Q48 8 44 12 M70 22 Q76 8 82 12" stroke="#D59B3E" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M48 157 Q46 126 52 114 Q62 106 72 114 Q76 126 74 157 Z" fill="#D59B3E" stroke="#B07D2B" stroke-width="2" />
+            </g>
+            <g filter="url(#pencil)" transform="translate(94, 376)">
+              <path d="M16 42 C12 58, 44 58, 40 42 Z" fill="#84BFD6" stroke="#5D8EA6" stroke-width="1.8" />
+              <path d="M14 44 Q4 36 8 32 M42 44 Q52 36 48 32" stroke="#C87B6E" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M10 16 Q4 2 18 10 M46 16 Q52 2 38 10" fill="#F9B5A8" stroke="#C87B6E" stroke-width="2" stroke-linejoin="round" />
+              <path d="M8 26 C8 10, 48 10, 48 26 C48 42, 8 42, 8 26 Z" fill="url(#pigGrad)" stroke="#C87B6E" stroke-width="2.2" />
+              <circle cx="15" cy="30" r="4" fill="#E37A68" opacity="0.45" />
+              <circle cx="41" cy="30" r="4" fill="#E37A68" opacity="0.45" />
+              <path d="M22 28 C22 23, 34 23, 34 28 C34 33, 22 33, 22 28 Z" fill="#F29B8B" stroke="#C87B6E" stroke-width="1.6" />
+              <circle cx="20" cy="21" r="2" fill="#46372C" />
+              <circle cx="36" cy="21" r="2" fill="#46372C" />
+            </g>
+            <text x="122" y="458" class="svg-label" text-anchor="middle" style="fill:#A67422;">稻草屋</text>
+            <text x="122" y="482" class="svg-sub" text-anchor="middle">大哥・搖搖晃晃</text>
+
+            <g filter="url(#pencil)" transform="translate(268, 200) rotate(-2 68 96)">
+              <path d="M22 82 Q18 126 22 170 Q68 176 114 170 Q118 126 114 82 Z" fill="url(#woodBody)" stroke="#9C7556" stroke-width="2.3" stroke-linejoin="round" />
+              <path d="M22 106 Q68 102 114 106 M22 130 Q68 134 114 130 M22 152 Q68 148 114 152" stroke="#B58E6D" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+              <path d="M4 86 Q36 44 68 14 Q100 44 132 86 Q68 94 4 86 Z" fill="url(#woodRoof)" stroke="#855E40" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M52 171 Q50 138 56 126 Q68 122 80 126 Q84 138 82 171 Z" fill="#8C6244" stroke="#6E4A30" stroke-width="2" />
+            </g>
+            <g filter="url(#pencil)" transform="translate(308, 376)">
+              <path d="M16 42 C12 58, 44 58, 40 42 Z" fill="#F6CA5C" stroke="#C6933B" stroke-width="1.8" />
+              <path d="M14 44 Q4 40 8 34 M42 44 Q52 40 48 34" stroke="#C87B6E" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M10 16 Q4 2 18 10 M46 16 Q52 2 38 10" fill="#F9B5A8" stroke="#C87B6E" stroke-width="2" stroke-linejoin="round" />
+              <path d="M8 26 C8 10, 48 10, 48 26 C48 42, 8 42, 8 26 Z" fill="url(#pigGrad)" stroke="#C87B6E" stroke-width="2.2" />
+              <circle cx="15" cy="30" r="4" fill="#E37A68" opacity="0.45" />
+              <circle cx="41" cy="30" r="4" fill="#E37A68" opacity="0.45" />
+              <path d="M22 28 C22 23, 34 23, 34 28 C34 33, 22 33, 22 28 Z" fill="#F29B8B" stroke="#C87B6E" stroke-width="1.6" />
+              <circle cx="20" cy="21" r="2" fill="#46372C" />
+              <circle cx="36" cy="21" r="2" fill="#46372C" />
+            </g>
+            <text x="336" y="458" class="svg-label" text-anchor="middle" style="fill:#7E5B40;">木頭屋</text>
+            <text x="336" y="482" class="svg-sub" text-anchor="middle">二哥・快撐不住</text>
+
+            <g filter="url(#pencil)" transform="translate(466, 166)">
+              <path d="M108 66 Q106 38 108 20 Q120 16 132 20 Q130 42 130 66 Z" fill="#DA705F" stroke="#B25142" stroke-width="2.2" />
+              <path d="M119 6 C114 -1, 106 2, 108 9 C110 14, 119 18, 119 18 C119 18, 128 14, 130 9 C132 2, 124 -1, 119 6 Z" fill="#EE8978" />
+              <path d="M22 88 Q16 144 22 200 Q78 208 136 200 Q142 144 136 88 Z" fill="url(#brickBody)" stroke="#C46252" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M24 116 Q78 113 134 116 M22 144 Q78 148 136 144 M24 172 Q78 170 134 172" stroke="#D97867" stroke-width="1.8" opacity="0.5" stroke-linecap="round" />
+              <path d="M52 92 L52 115 M104 92 L104 115 M38 116 L38 144 M80 116 L80 144 M118 116 L118 144" stroke="#D97867" stroke-width="1.8" opacity="0.45" stroke-linecap="round" />
+              <path d="M4 94 Q42 44 79 14 Q116 44 154 94 Q79 102 4 94 Z" fill="url(#brickRoof)" stroke="#B25142" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M68 58 C68 46, 90 46, 90 58 C90 70, 68 70, 68 58 Z" fill="#FDF2CF" stroke="#B25142" stroke-width="2.2" />
+              <path d="M60 202 Q58 164 64 148 Q79 138 94 148 Q98 164 96 202 Z" fill="#9A5C4C" stroke="#7A4437" stroke-width="2.2" />
+              <path d="M-12 80 Q-28 132 -12 186" stroke="#7EA874" stroke-width="3.2" stroke-dasharray="7 6" stroke-linecap="round" opacity="0.88" />
+            </g>
+            <g filter="url(#pencil)" transform="translate(516, 376)">
+              <path d="M16 42 C12 58, 44 58, 40 42 Z" fill="#85AE7A" stroke="#5A824F" stroke-width="1.8" />
+              <path d="M14 44 Q4 48 12 52 M42 44 Q52 48 44 52" stroke="#C87B6E" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M10 16 Q4 2 18 10 M46 16 Q52 2 38 10" fill="#F9B5A8" stroke="#C87B6E" stroke-width="2" stroke-linejoin="round" />
+              <path d="M8 26 C8 10, 48 10, 48 26 C48 42, 8 42, 8 26 Z" fill="url(#pigGrad)" stroke="#C87B6E" stroke-width="2.2" />
+              <circle cx="15" cy="30" r="4.5" fill="#E37A68" opacity="0.55" />
+              <circle cx="41" cy="30" r="4.5" fill="#E37A68" opacity="0.55" />
+              <path d="M22 28 C22 23, 34 23, 34 28 C34 33, 22 33, 22 28 Z" fill="#F29B8B" stroke="#C87B6E" stroke-width="1.6" />
+              <path d="M16 20 Q20 15 24 20 M32 20 Q36 15 40 20" stroke="#46372C" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+            <text x="544" y="458" class="svg-label" text-anchor="middle" style="fill:#B85242;">紅磚屋</text>
+            <text x="544" y="482" class="svg-sub" text-anchor="middle" style="fill:#426939;">三弟・穩穩吹不倒</text>
+          </svg>
+        </div>
+
+        <div class="quote-hand">
+          <svg viewBox="0 0 660 50" preserveAspectRatio="none" fill="none">
+            <path d="M22 8 Q330 2 638 8 Q654 25 639 42 Q330 48 20 42 Q5 25 22 8 Z" fill="rgba(255, 252, 242, 0.76)" stroke="#E2A43B" stroke-width="2" stroke-dasharray="8 5" stroke-linecap="round" />
+          </svg>
+          「用耐心一塊一塊打好基礎，再大的風雨也吹不倒。」
+        </div>
+      </section>
+
+      <footer class="bottom-section">
+        <div class="tips-grid">
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M12 7 Q116 2 221 8 Q229 54 220 100 Q116 106 11 99 Q3 54 12 7 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#E5B24C" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#EFB94C" /></svg>
+                1
+              </span>
+              <span>比一比</span>
+            </div>
+            <p class="tip-text">問問孩子：「稻草、木頭和磚頭，哪一種蓋起來最堅固？」</p>
+          </article>
+
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M10 8 Q116 3 222 7 Q228 54 221 101 Q116 105 12 100 Q4 54 10 8 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#72B0C7" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#72B0C7" /></svg>
+                2
+              </span>
+              <span>吹口氣</span>
+            </div>
+            <p class="tip-text">帶孩子一起學大野狼深吸一口氣，用力「呼——」吹吹看！</p>
+          </article>
+
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M11 7 Q116 4 220 9 Q229 54 220 99 Q116 106 10 100 Q4 54 11 7 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#E37A68" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#E37A68" /></svg>
+                3
+              </span>
+              <span>疊磚頭</span>
+            </div>
+            <p class="tip-text">聊聊生活中有哪些事，需要像三弟一樣慢慢練習才牢固。</p>
+          </article>
+        </div>
+
+        <div class="footer-wrap">
+          <svg class="footer-line" viewBox="0 0 720 8" preserveAspectRatio="none" fill="none">
+            <path d="M2 4 Q180 1 360 4 T718 4" stroke="rgba(124, 107, 93, 0.28)" stroke-width="1.8" stroke-dasharray="7 5" stroke-linecap="round" />
+          </svg>
+          <div class="footer">
+            <span>童話故事會系列 ・ No.02</span>
+            <span>《三隻小豬》概念教學海報</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

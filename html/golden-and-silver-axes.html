@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>誠實的心，比金銀更閃亮 — 水彩繪本手寫風海報</title>
+  <style>
+    @font-face {
+      font-family: 'JasonHandwriting1';
+      src: url('../assets/fonts/JasonHandwriting1.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f7f1e5;
+      --ink: #46372c;
+      --ink-soft: #6e5d50;
+      --font-hand: 'JasonHandwriting1', 'PingFang TC', 'Microsoft JhengHei', cursive, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #e2d8c8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-hand);
+    }
+
+    .poster {
+      position: relative;
+      width: 794px;
+      height: 1123px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 24%, rgba(168, 212, 228, 0.26) 0%, transparent 54%),
+        radial-gradient(ellipse at 82% 20%, rgba(246, 201, 89, 0.22) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 68%, rgba(126, 168, 116, 0.18) 0%, transparent 52%),
+        var(--paper);
+      color: var(--ink);
+      padding: 32px 36px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 70px rgba(70, 55, 44, 0.18);
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+
+    .poster-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header {
+      position: relative;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .category-hand {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 24px;
+      color: #426939;
+      font-size: 16.5px;
+      letter-spacing: 0.08em;
+    }
+
+    .category-hand svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .main-title {
+      font-size: 48px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .title-wash {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .title-wash svg {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      bottom: -2px;
+      width: calc(100% + 16px);
+      height: 22px;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .subtitle {
+      font-size: 18.5px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hero-svg-wrap {
+      width: 100%;
+      max-width: 722px;
+      height: 585px;
+    }
+
+    .hero-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .svg-label {
+      font-family: var(--font-hand);
+      font-size: 20px;
+      fill: var(--ink);
+    }
+
+    .svg-sub {
+      font-family: var(--font-hand);
+      font-size: 16px;
+      fill: var(--ink-soft);
+    }
+
+    .quote-hand {
+      position: relative;
+      padding: 11px 34px;
+      font-size: 22px;
+      color: var(--ink);
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .quote-hand svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .bottom-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .tip-hand {
+      position: relative;
+      padding: 12px 14px 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tip-hand svg.card-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+    }
+
+    .tip-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .tip-num-wrap {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .tip-num-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .tip-text {
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-line {
+      width: 100%;
+      height: 8px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="paper-grain"></div>
+
+    <div class="poster-content">
+      <header class="header">
+        <div class="category-hand">
+          <svg viewBox="0 0 280 38" preserveAspectRatio="none" fill="none">
+            <path d="M14 10 Q140 3 266 9 Q276 19 264 30 Q140 35 15 29 Q4 19 14 10 Z" fill="rgba(114, 176, 199, 0.18)" stroke="#72B0C7" stroke-width="1.8" stroke-dasharray="6 4" />
+          </svg>
+          💧 童話故事會 ・ 誠實與珍惜
+        </div>
+
+        <h1 class="main-title">
+          誠實的心，<span class="title-wash">比金銀更閃亮
+            <svg viewBox="0 0 260 22" preserveAspectRatio="none" fill="none">
+              <path d="M4 14 Q70 7 140 12 T254 9" stroke="rgba(114, 176, 199, 0.45)" stroke-width="13" stroke-linecap="round" />
+            </svg>
+          </span>
+        </h1>
+
+        <p class="subtitle">《金斧頭與銀斧頭》・ 童話故事會教學概念海報</p>
+      </header>
+
+      <section class="hero-section">
+        <div class="hero-svg-wrap">
+          <svg viewBox="0 0 720 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="pencil" x="-6%" y="-6%" width="112%" height="112%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+              <filter id="wash" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="18" />
+              </filter>
+
+              <linearGradient id="farHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCE8CF" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#F7F1E5" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="nearHill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C2DBB3" stop-opacity="0.92" />
+                <stop offset="72%" stop-color="#D8E7CB" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#F7F1E5" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="lakeGrad" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#CBE8F3" />
+                <stop offset="75%" stop-color="#94C9DF" />
+                <stop offset="100%" stop-color="#7BB5CE" stop-opacity="0.85" />
+              </radialGradient>
+              <linearGradient id="godGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D7EEF7" />
+                <stop offset="100%" stop-color="#92C7DC" />
+              </linearGradient>
+              <linearGradient id="goldAxe" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFE796" />
+                <stop offset="100%" stop-color="#E5A838" />
+              </linearGradient>
+              <linearGradient id="silverAxe" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#AFC7D6" />
+              </linearGradient>
+              <linearGradient id="ironAxe" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D5DDE3" />
+                <stop offset="100%" stop-color="#9BA8B2" />
+              </linearGradient>
+              <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#A8CB98" />
+                <stop offset="100%" stop-color="#7EA870" />
+              </linearGradient>
+            </defs>
+
+            <!-- 水彩柔和暈染 -->
+            <ellipse cx="240" cy="115" rx="115" ry="75" fill="#FCE29C" opacity="0.4" filter="url(#wash)" />
+            <ellipse cx="425" cy="120" rx="125" ry="80" fill="#F9C6B8" opacity="0.28" filter="url(#wash)" />
+            <ellipse cx="575" cy="120" rx="115" ry="75" fill="#B9DCE8" opacity="0.4" filter="url(#wash)" />
+
+            <!-- 遠山與草坡 -->
+            <path d="M0 375 Q180 315 390 360 Q570 392 720 336 L720 480 L0 480 Z" fill="url(#farHill)" />
+            <path d="M0 402 Q180 364 380 398 Q560 426 720 382 L720 535 L0 535 Z" fill="url(#nearHill)" />
+
+            <!-- 左側與右側手繪森林大樹 -->
+            <g filter="url(#pencil)" transform="translate(8, 200)">
+              <path d="M36 168 Q38 130 34 104 Q32 98 40 100 Q44 130 46 168 Z" fill="#A67C58" stroke="#855E40" stroke-width="1.8" />
+              <path d="M18 110 C2 104, 0 78, 16 70 C10 50, 34 34, 52 46 C72 38, 90 58, 80 78 C92 92, 78 114, 58 110 Z" fill="url(#treeGrad)" stroke="#68915B" stroke-width="2" />
+            </g>
+            <g filter="url(#pencil)" transform="translate(632, 248)">
+              <path d="M32 102 Q34 80 30 66 Q36 64 38 68 Q40 84 40 102 Z" fill="#A67C58" stroke="#855E40" stroke-width="1.8" />
+              <path d="M14 72 C2 68, 2 46, 16 42 C18 24, 44 20, 54 36 C70 36, 76 58, 62 70 Z" fill="url(#treeGrad)" stroke="#68915B" stroke-width="2" />
+            </g>
+
+            <!-- ============ 1. 森林湖泊（有機手繪橢圓水波） ============ -->
+            <g filter="url(#pencil)">
+              <path d="M222 418 C218 378, 634 374, 630 418 C628 456, 224 456, 222 418 Z" fill="url(#lakeGrad)" stroke="#6AA6BE" stroke-width="2.4" />
+              <path d="M280 418 C278 394, 574 392, 572 418 C570 442, 282 442, 280 418 Z" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="10 7" opacity="0.72" />
+              <path d="M348 418 C346 406, 504 406, 502 418 C500 430, 348 430, 348 418 Z" stroke="#FFFFFF" stroke-width="1.6" opacity="0.6" />
+            </g>
+            <text x="426" y="484" class="svg-label" text-anchor="middle" style="fill:#4C869E;">湖神與森林湖泊</text>
+
+            <!-- ============ 2. 慈祥的湖神（從湖心升起） ============ -->
+            <g filter="url(#pencil)" transform="translate(362, 206)">
+              <!-- 柔和光環 -->
+              <path d="M26 42 C24 14, 102 14, 100 42 C100 70, 26 70, 26 42 Z" stroke="#E5B24C" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.75" />
+              <!-- 頭與長鬍鬚 -->
+              <path d="M40 42 C40 20, 86 20, 86 42 C86 64, 40 64, 40 42 Z" fill="#FDE6D8" stroke="#6AA6BE" stroke-width="2.2" />
+              <path d="M50 38 Q55 34 59 38 M67 38 Q72 34 76 38" stroke="#46372C" stroke-width="2" stroke-linecap="round" />
+              <!-- 蓬鬆白鬍子 -->
+              <path d="M46 52 C42 78, 56 102, 63 106 C70 102, 84 78, 80 52 Q63 58 46 52 Z" fill="#FFFDF8" stroke="#9AB8CA" stroke-width="2" />
+              <!-- 水神長袍與雙手托舉 -->
+              <path d="M28 178 C28 124, 40 94, 63 94 C86 94, 98 124, 98 178 Z" fill="url(#godGrad)" stroke="#6AA6BE" stroke-width="2.2" />
+              <path d="M32 120 Q8 100 -10 86 M94 120 Q118 100 136 86" stroke="#6AA6BE" stroke-width="2.4" stroke-linecap="round" />
+            </g>
+
+            <!-- ============ 3. 三把斧頭（手繪曲線，左金・中鐵・右銀） ============ -->
+            <!-- 左：閃亮金斧頭 -->
+            <g filter="url(#pencil)" transform="translate(204, 104) rotate(-16 44 56)">
+              <path d="M36 108 Q38 62 36 14" stroke="#E5A838" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M36 20 Q62 8 72 16 Q76 36 62 48 Q46 42 34 36 Z" fill="url(#goldAxe)" stroke="#C6933B" stroke-width="2.4" stroke-linejoin="round" />
+            </g>
+            <text x="234" y="84" class="svg-label" text-anchor="middle" style="fill:#B88224;">金斧頭</text>
+
+            <!-- 右：閃亮銀斧頭 -->
+            <g filter="url(#pencil)" transform="translate(534, 104) rotate(16 44 56)">
+              <path d="M36 108 Q34 62 36 14" stroke="#9AB8CA" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M36 20 Q10 8 0 16 Q-4 36 10 48 Q26 42 38 36 Z" fill="url(#silverAxe)" stroke="#7294A8" stroke-width="2.4" stroke-linejoin="round" />
+            </g>
+            <text x="582" y="84" class="svg-label" text-anchor="middle" style="fill:#528EA6;">銀斧頭</text>
+
+            <!-- 中央：我的舊鐵斧（手繪愛心虛線圈選） -->
+            <g filter="url(#pencil)">
+              <path d="M362 128 C360 66, 488 64, 486 128 C484 190, 364 192, 362 128 Z" fill="rgba(255, 252, 242, 0.55)" stroke="#E37A68" stroke-width="2.4" stroke-dasharray="7 5" />
+              <g transform="translate(384, 78)">
+                <path d="M32 98 Q34 56 32 14" stroke="#A67C58" stroke-width="6.5" stroke-linecap="round" />
+                <path d="M32 20 Q56 10 64 18 Q66 36 54 44 Q42 38 30 32 Z" fill="url(#ironAxe)" stroke="#6E7B85" stroke-width="2.4" stroke-linejoin="round" />
+              </g>
+              <path d="M472 78 C467 71, 458 74, 460 81 C462 86, 472 91, 472 91 C472 91, 482 86, 484 81 C486 74, 477 71, 472 78 Z" fill="#EE8978" />
+            </g>
+            <text x="424" y="54" class="svg-label" text-anchor="middle" style="fill:#C45846;">我的舊鐵斧 ✓</text>
+
+            <!-- ============ 4. 誠實的小樵夫與樹樁（左下岸邊） ============ -->
+            <g filter="url(#pencil)" transform="translate(86, 272)">
+              <!-- 小樹樁 -->
+              <path d="M-24 128 Q-20 104 -18 96 Q0 92 18 96 Q20 104 24 128 Z" fill="#C49A74" stroke="#855E40" stroke-width="2" />
+              <path d="M-18 96 C-18 90, 18 90, 18 96 C18 102, -18 102, -18 96 Z" fill="#FCEBA8" stroke="#9C7556" stroke-width="1.8" />
+
+              <!-- 可愛小樵夫 -->
+              <path d="M36 46 C32 70, 74 70, 70 46 L68 92 L38 92 Z" fill="#85AE7A" stroke="#5A824F" stroke-width="2" stroke-linejoin="round" />
+              <path d="M36 52 Q20 38 22 32 M70 52 Q88 42 86 36" stroke="#C87B6E" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M44 92 L44 120 M62 92 L62 120" stroke="#6E5D50" stroke-width="2.4" stroke-linecap="round" />
+              <!-- 頭與草帽 -->
+              <path d="M36 26 C36 6, 70 6, 70 26 C70 44, 36 44, 36 26 Z" fill="#FDE6D8" stroke="#C87B6E" stroke-width="2" />
+              <path d="M28 18 Q53 2 78 18 Q53 22 28 18 Z" fill="#F6CA5C" stroke="#C6933B" stroke-width="2" />
+              <circle cx="46" cy="26" r="1.8" fill="#46372C" />
+              <circle cx="60" cy="26" r="1.8" fill="#46372C" />
+              <path d="M48 33 Q53 36 58 33" stroke="#C87B6E" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- 手繪對話氣泡 -->
+              <path d="M6 -32 Q54 -38 102 -32 Q108 -16 100 -2 Q54 4 8 -2 Q0 -16 6 -32 Z" fill="rgba(255, 250, 232, 0.9)" stroke="#E2A43B" stroke-width="1.8" />
+              <text x="54" y="-12" fill="#A67422" font-size="16" text-anchor="middle">不是我的！</text>
+            </g>
+            <text x="140" y="438" class="svg-label" text-anchor="middle" style="fill:#426939;">小樵夫</text>
+            <text x="140" y="460" class="svg-sub" text-anchor="middle">誠實不貪心</text>
+          </svg>
+        </div>
+
+        <div class="quote-hand">
+          <svg viewBox="0 0 660 50" preserveAspectRatio="none" fill="none">
+            <path d="M22 8 Q330 2 638 8 Q654 25 639 42 Q330 48 20 42 Q5 25 22 8 Z" fill="rgba(255, 252, 242, 0.76)" stroke="#72B0C7" stroke-width="2" stroke-dasharray="8 5" stroke-linecap="round" />
+          </svg>
+          「不貪心、說實話，屬於自己的舊鐵斧才是最珍貴的寶物。」
+        </div>
+      </section>
+
+      <footer class="bottom-section">
+        <div class="tips-grid">
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M12 7 Q116 2 221 8 Q229 54 220 100 Q116 106 11 99 Q3 54 12 7 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#E5B24C" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#EFB94C" /></svg>
+                1
+              </span>
+              <span>選一選</span>
+            </div>
+            <p class="tip-text">問孩子：「湖神拿出閃亮金斧頭時，你會點頭還是搖頭？」</p>
+          </article>
+
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M10 8 Q116 3 222 7 Q228 54 221 101 Q116 105 12 100 Q4 54 10 8 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#72B0C7" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#72B0C7" /></svg>
+                2
+              </span>
+              <span>想一想</span>
+            </div>
+            <p class="tip-text">為什麼舊舊的鐵斧頭，對小樵夫來說卻是最重要的寶貝？</p>
+          </article>
+
+          <article class="tip-hand">
+            <svg class="card-frame" viewBox="0 0 232 108" preserveAspectRatio="none" fill="none">
+              <path d="M11 7 Q116 4 220 9 Q229 54 220 99 Q116 106 10 100 Q4 54 11 7 Z" fill="rgba(255, 253, 248, 0.78)" stroke="#E37A68" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div class="tip-header">
+              <span class="tip-num-wrap">
+                <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="11.5" fill="#E37A68" /></svg>
+                3
+              </span>
+              <span>誠實話</span>
+            </div>
+            <p class="tip-text">請孩子分享一次自己「勇敢說實話」的溫暖小故事。</p>
+          </article>
+        </div>
+
+        <div class="footer-wrap">
+          <svg class="footer-line" viewBox="0 0 720 8" preserveAspectRatio="none" fill="none">
+            <path d="M2 4 Q180 1 360 4 T718 4" stroke="rgba(124, 107, 93, 0.28)" stroke-width="1.8" stroke-dasharray="7 5" stroke-linecap="round" />
+          </svg>
+          <div class="footer">
+            <span>童話故事會系列 ・ No.03</span>
+            <span>《金斧頭與銀斧頭》概念教學海報</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
